@@ -7,11 +7,11 @@
 
 template <class T>
 class Stack {
-private:
+ private:
     ListNode<T> data_;
     size_t size_;
 
-public:
+ public:
     explicit Stack(size_t size);
     Stack(const Stack& other);
     ~Stack();

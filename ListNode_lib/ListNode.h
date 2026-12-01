@@ -24,6 +24,11 @@ class ListNode {
 
  public:
   ListNode() : head_(nullptr), tail_(nullptr), size_(0) {}
+  ListNode(const ListNode<T>&& other);
+
+  template <typename type>
+  friend void swap(ListNode<type>& first, ListNode<type>& second);
+
   ~ListNode() {
     while (head_ != nullptr) {
       Node<T>* tmp = head_->next_;
@@ -227,4 +232,16 @@ Node<T>* ListNode<T>::find(const T& elem) const noexcept {
     current = current->next_;
   }
   return (elem == current->data_) ? current : nullptr;
+}
+
+template <typename T>
+ListNode<T>::ListNode(const ListNode<T>&& other) {
+    swap((*this), other);
+}
+
+template <typename type>
+void swap(ListNode<type>& first, ListNode<type>& second) {
+    std::swap(first.size_, second.size_);
+    std::swap(first.head_, second.head_);
+    std::swap(first.tail_, second.tail_);
 }

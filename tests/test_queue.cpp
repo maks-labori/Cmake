@@ -5,7 +5,8 @@
 #include <stdexcept>
 #include <utility>
 
-#include "../Queue_lib/queue.h"
+// #include "../Queue_lib/queue.h"
+#include "../QueueList_lib/QueueList.h"
 
 TEST(TestQueue, TestDefaultConstructor) {
   Queue<int> res;
