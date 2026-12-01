@@ -4,8 +4,8 @@
 #include "../Dsu_lib/Dsu.h"
 
 TEST(TestDsu, TestConstructor) {
-   DSU dsu(9);
-   EXPECT_EQ(dsu.size(), 9);
+    DSU dsu(9);
+    EXPECT_EQ(dsu.size(), 9);
 }
 
 TEST(TestDsu, TestFind) {
@@ -27,7 +27,7 @@ TEST(TestDsu, TestJoin) {
     EXPECT_EQ(dsu.find(2), 3);
     EXPECT_EQ(dsu.find(6), 3);
 
-    dsu.join(2,5);
+    dsu.join(2, 5);
     EXPECT_EQ(dsu.find(5), 3);
     EXPECT_EQ(dsu.find(1), 3);
     EXPECT_EQ(dsu.find(2), 3);
