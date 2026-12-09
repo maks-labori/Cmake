@@ -19,6 +19,20 @@ TEST(ListNodeTest, TestNodeConstructor) {
   EXPECT_EQ(n1.get_next(), nullptr);
 }
 
+TEST(ListNodeTest, TestCopyConstructor) {
+    ListNode<int> list;
+    list.push_back(1);
+    list.push_back(2);
+    list.push_back(3);
+    ListNode<int> list_copy(list);
+    list.pop_front();
+    EXPECT_EQ(list_copy.size(), 3);
+    EXPECT_FALSE(list_copy.size() == list.size());
+    EXPECT_EQ(list_copy.pop_front(), 1);
+    EXPECT_EQ(list_copy.pop_front(), 2);
+    EXPECT_EQ(list_copy.pop_front(), 3);
+}
+
 TEST(ListNodeTest, TestIsEmpty) {
   ListNode<int> list;
   EXPECT_TRUE(list.isEmpty());
@@ -152,6 +166,30 @@ TEST(ListNodeTest, TestFind) {
   EXPECT_EQ(list.find(20)->get_data(), 20);
   EXPECT_EQ(list.find(30)->get_data(), 30);
   EXPECT_EQ(list.find(50), nullptr);
+}
+TEST(ListNodeTest, TestMove) {
+    ListNode<int> list;
+    list.push_back(10);
+    list.push_back(20);
+    list.push_back(30);
+    ListNode<int> new_list(std::move(list));
+    EXPECT_EQ(new_list.pop_back(), 30);
+}
+TEST(ListNodeTest, TestOperatorAssignment) {
+    ListNode<int> list;
+    ListNode<int> list2;
+    list.push_back(10);
+    list2.push_back(20);
+    list2 = list;
+    EXPECT_EQ(list2.pop_back(), 10);
+}
+TEST(ListNodeTest, TestMoveAssignment) {
+    ListNode<int> list;
+    ListNode<int> list2;
+    list.push_back(10);
+    list2.push_back(20);
+    list2 = std::move(list);
+    EXPECT_EQ(list2.pop_back(), 10);
 }
 
 TEST(ListNodeIteratorTest, TestIteratorIncrement) {
