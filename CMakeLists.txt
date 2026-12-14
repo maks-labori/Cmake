@@ -23,6 +23,7 @@ add_subdirectory(Parser_lib)
 add_subdirectory(Dsu_lib)	
 add_subdirectory(Algorithms) 
 add_subdirectory(DS_APP)                # подключаем дополнительный CMakeLists.txt из подкаталога с именем main
+add_subdirectory(Calculate_Math_APP)
 
 
 
