@@ -67,12 +67,6 @@ class Expression {
   ListNode<Lexem> polish_record;
   Vector<std::pair<char, double>> vars;
   double res;
-  inline void setExpression(std::string expr) noexcept { expression = expr; }
-  inline void setVars(const Vector<std::pair<char, double>> vars) noexcept {
-    this->vars = vars;
-  }
-  inline void setRes(double res) noexcept { this->res = res; }
-
   public:
   // getters for tests
   inline std::string get_expression() const noexcept { return expression; }

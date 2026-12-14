@@ -12,7 +12,10 @@ double Parser::find(const Vector<std::pair<char, double>>& vars, char letter) {
 }
 double Parser::amountResult(Vector<std::pair<char, double>>& vars,
                             ListNode<Lexem>& list) {
-  Stack<double> amount(expr.get_expression().length());
+  if (vars == expr.vars) {
+    return expr.res;
+  }
+  Stack<double> amount(expr.query.size());
   Node<Lexem>* node = list.get_head();
   while (node) {
     if (node->data_.type == Lexem::Const) {
@@ -31,8 +34,8 @@ double Parser::amountResult(Vector<std::pair<char, double>>& vars,
     node = node->next_;
   }
   double res = amount.pop();
-  expr.setVars(vars);
-  expr.setRes(res);
+  expr.vars = vars;
+  expr.res = res;
   return res;
 }
 
@@ -119,7 +122,7 @@ void Parser::addLexemToExpr(const std::string& name, Lexem::TypeLexem type,
   int priority = amountPriority(name, type);
   Parser::MathFunc func = amountFunct(name, type);
   Lexem lexem(name, type, value, priority, func);
-  expr.addQuery(lexem);
+  expr.query.push_back(lexem);
 }
 int Parser::amountPriority(const std::string& name, Lexem::TypeLexem type) {
   if (type == Lexem::OpenScoba || type == Lexem::CloseScoba) {
@@ -147,7 +150,7 @@ void Parser::parse(const std::string& str) {
   if (str.empty()) {
     throw MyException("str is empty", {str, 0});
   }
-  expr.setExpression(str);
+  expr.expression = str;
   Stack<char> skobki(str.length());
   std::string name;
   if (!isFirst(str[0])) {
@@ -249,11 +252,11 @@ void Parser::parse(const std::string& str) {
 
 ListNode<Lexem> Parser::construct_polish_record() {
   ListNode<Lexem> res;
-  if (expr.get_expression().empty()) {
+  if (expr.expression.empty()) {
     throw MyException("need parse in the first time", {"", 0});
   }
-  Stack<Lexem> lexems(expr.getLexems().size());
-  Node<Lexem>* tmp = expr.getLexems().get_head();
+  Stack<Lexem> lexems(expr.query.size());
+  Node<Lexem>* tmp = expr.query.get_head();
   while (tmp) {
     if (tmp->data_.type == Lexem::Const || tmp->data_.type == Lexem::Var) {
       res.push_back(tmp->data_);
