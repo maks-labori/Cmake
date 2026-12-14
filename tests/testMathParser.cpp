@@ -4,6 +4,7 @@
 #include "../Parser_lib/Parser.h"
 #include "gtest/gtest.h"
 
+
 TEST(MathParserTest, CorrectPars) {
   Parser parser;
   parser.parse("sin(56.89+10)*(67+cos(56/8))");

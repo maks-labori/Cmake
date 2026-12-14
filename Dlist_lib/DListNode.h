@@ -154,7 +154,7 @@ class ListDNode {
         return const_iterator(head_, nullptr);
     }
     const_iterator cend() const noexcept {
-        if(isEmpty()){
+        if (isEmpty()) {
             return const_iterator(nullptr, nullptr);
         }
         return const_iterator(tail_->next_, tail_);
