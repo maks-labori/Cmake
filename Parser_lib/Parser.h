@@ -21,7 +21,7 @@ class Parser {
   static double Pow(double value1, double value2);
   static double Unar(double value1, double empty);
 
-   public:
+ public:
   using MathFunc = double (*)(double, double);
   static bool isLetter(char letter);
   static bool isFunct(const std::string& name);

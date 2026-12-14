@@ -62,14 +62,14 @@ struct Lexem {
         function(_function) {}
 };
 class Expression {
-   private:
+ private:
   std::string expression;
   ListNode<Lexem> query;
   ListNode<Lexem> polish_record;
   Vector<std::pair<char, double>> vars;
   double res;
 
-   public:
+ public:
   // getters for tests
   inline std::string get_expression() const noexcept { return expression; }
   inline const ListNode<Lexem>& getLexems() noexcept { return query; }

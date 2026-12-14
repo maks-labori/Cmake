@@ -17,12 +17,12 @@ struct Node {
 
 template <typename T>
 class ListNode {
-   private:
+ private:
   Node<T>* head_;
   Node<T>* tail_;
   size_t size_;
 
-   public:
+ public:
   ListNode() : head_(nullptr), tail_(nullptr), size_(0) {}
   ListNode(const ListNode<T>& other);
   ListNode(ListNode<T>&& other);
@@ -55,10 +55,10 @@ class ListNode {
 
   template <typename Type, typename NodeType>
   class Iterator {
-     private:
+   private:
     NodeType* current_;
 
-     public:
+   public:
     explicit Iterator(NodeType* current = nullptr) : current_(current) {}
     Iterator(const Iterator& other) : current_(other.current_) {}
     Iterator<Type, NodeType>& operator++() {
