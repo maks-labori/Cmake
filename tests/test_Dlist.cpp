@@ -1,6 +1,7 @@
 // Copyright 2026 Maksim
 
 #include <vector>
+#include <utility>
 #include "../Dlist_lib/DListNode.h"
 
 #include "gtest/gtest.h"

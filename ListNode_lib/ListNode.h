@@ -102,11 +102,11 @@ class ListNode {
   typedef Iterator<const T, const Node<T>> const_iterator;
 
   const_iterator cbegin() const noexcept { return const_iterator(head_); }
-  const_iterator cend() const noexcept { return const_iterator(tail_->next_); }
+  const_iterator cend() const noexcept { return const_iterator(nullptr); }
   iterator begin() noexcept { return iterator(head_); }
-  iterator end() noexcept { return iterator(tail_->next_); }
+  iterator end() noexcept { return iterator(nullptr); }
   const_iterator begin() const noexcept { return const_iterator(head_); }
-  const_iterator end() const noexcept { return const_iterator(tail_->next_); }
+  const_iterator end() const noexcept { return const_iterator(nullptr); }
 };
 
 template <typename T>

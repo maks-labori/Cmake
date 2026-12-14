@@ -1,5 +1,4 @@
-﻿// Copyright Maksim
-
+﻿// Copyright 2026 Maksim
 #include <utility>
 #include <string>
 #include "../Parser_lib/Parser.h"

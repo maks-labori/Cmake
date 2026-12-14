@@ -15,7 +15,6 @@ class Queue {
     explicit Queue(size_t size = 0);
     Queue(const Queue<T>& other);
     Queue(Queue<T>&& other) noexcept;
-    ~Queue();
 
     inline size_t size() const noexcept { return size_; }
     inline const T& front() const {
@@ -69,12 +68,6 @@ Queue<T>::Queue(const Queue<T>& other)
 template <class T>
 Queue<T>::Queue(Queue<T>&& other) noexcept {
     swap((*this), other);
-}
-
-template <typename T>
-Queue<T>::~Queue() {
-    size_ = 0;
-    data_.~ListNode();
 }
 
 template <typename T>

@@ -14,7 +14,6 @@ class Stack {
  public:
     explicit Stack(size_t size);
     Stack(const Stack& other);
-    ~Stack();
     void push(const T& value);
     T pop();
     inline size_t get_size()const noexcept {
@@ -45,12 +44,6 @@ Stack<T>::Stack(const Stack& other) {
         data_.push_front(tmp->get_data());
         tmp = tmp->next_;
     }
-}
-
-template <typename T>
-Stack<T>::~Stack() {
-    data_.~ListNode();
-    size_ = 0;
 }
 
 template <typename T>

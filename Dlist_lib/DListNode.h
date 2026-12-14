@@ -154,18 +154,27 @@ class ListDNode {
         return const_iterator(head_, nullptr);
     }
     const_iterator cend() const noexcept {
+        if(isEmpty()){
+            return const_iterator(nullptr, nullptr);
+        }
         return const_iterator(tail_->next_, tail_);
     }
     iterator begin() noexcept {
         return iterator(head_, nullptr);
     }
     iterator end() noexcept {
+        if (isEmpty()) {
+            return iterator(nullptr, nullptr);
+        }
         return iterator(tail_->next_, tail_);
     }
     const_iterator begin()const noexcept {
         return const_iterator(head_, nullptr);
     }
     const_iterator end()const noexcept {
+        if (isEmpty()) {
+            return const_iterator(nullptr, nullptr);
+        }
         return const_iterator(tail_->next_, tail_);
     }
 };
@@ -219,10 +228,11 @@ DNode<T>* ListDNode<T>::insert_ind(const T& value, size_t index) {
 
 template <typename T>
 void ListDNode<T>::insert(DNode<T>* elem, const T& value) noexcept {
-    DNode<T>* tmp = new DNode<T>(elem->next_, elem, value);
-    if (elem->next_ == nullptr) {
-        tail_ = tmp;
+    if (!elem->next_) {
+        push_back(value);
+        return;
     }
+    DNode<T>* tmp = new DNode<T>(elem->next_, elem, value);
     elem->next_->prev_ = tmp;
     elem->next_ = tmp;
     size_++;
@@ -312,11 +322,11 @@ ListDNode<T>::ListDNode(const ListDNode<T>& other)
   if (!other.head_) {
     return;
   }
-  tail_ = new DNode<T>(nullptr, nullptr,other.head_->data_);
+  tail_ = new DNode<T>(nullptr, nullptr, other.head_->data_);
   head_ = tail_;
   DNode<T>* tmp = other.head_->next_;
   while (tmp) {
-    tail_->next_ = new DNode<T>(nullptr,tail_, tmp->data_);
+    tail_->next_ = new DNode<T>(nullptr, tail_, tmp->data_);
     tail_ = tail_->next_;
     tmp = tmp->next_;
   }
