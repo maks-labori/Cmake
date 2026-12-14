@@ -2,7 +2,7 @@
 #pragma once
 
 #include <iostream>
-
+#include <utility>
 template <typename T>
 struct DNode {
     T data_;
@@ -16,9 +16,9 @@ struct DNode {
     }
     DNode(const DNode<T>& other) = default;
     DNode(DNode<T>&& other) = default;
-    T get_data() const noexcept { return data_; }
-    DNode<T>* get_next() const noexcept { return next_; }
-    DNode<T>* get_prev() const noexcept { return prev_; }
+    inline T get_data() const noexcept { return data_; }
+    inline DNode<T>* get_next() const noexcept { return next_; }
+    inline DNode<T>* get_prev() const noexcept { return prev_; }
 };
 
 template <typename T>
@@ -37,9 +37,17 @@ class ListDNode {
             head_ = tmp;
         }
     }
+    ListDNode(const ListDNode<T>& other);
+    ListDNode(ListDNode<T>&& other);
+
+    template <typename type>
+    friend void swap(ListDNode<type>& first, ListDNode<type>& second);
+
+    ListDNode<T>& operator=(const ListDNode<T>& other);
+    ListDNode<T>& operator=(ListDNode<T>&& other) noexcept;
     inline size_t size() const noexcept { return size_; }
-    DNode<T>* get_head() const noexcept { return head_; }
-    DNode<T>* get_tail() const noexcept { return tail_; }
+    inline DNode<T>* get_head() const noexcept { return head_; }
+    inline DNode<T>* get_tail() const noexcept { return tail_; }
     void push_front(const T& value) noexcept;
     void push_back(const T& value) noexcept;
     DNode<T>* insert_ind(const T& value, size_t index);
@@ -78,7 +86,8 @@ class ListDNode {
             return tmp;
         }
         Type& operator*() { return (current_->data_); }
-        DNodeType* operator->() { return current_; }
+        Type* operator->() { return &(current_->data_); }
+        const Type* operator->() const { return &(current_->data_); }
         Iterator<Type, DNodeType>& operator=
             (const Iterator<Type, DNodeType>& it) {
             current_ = it.current_;
@@ -294,4 +303,51 @@ DNode<T>* ListDNode<T>::find(const T& elem) const noexcept {
         current = current->next_;
     }
     return (elem == current->data_) ? current : nullptr;
+}
+
+template <typename T>
+ListDNode<T>::ListDNode(const ListDNode<T>& other)
+    : size_(other.size_), head_(nullptr), tail_(nullptr) {
+  size_ = other.size_;
+  if (!other.head_) {
+    return;
+  }
+  tail_ = new DNode<T>(nullptr, nullptr,other.head_->data_);
+  head_ = tail_;
+  DNode<T>* tmp = other.head_->next_;
+  while (tmp) {
+    tail_->next_ = new DNode<T>(nullptr,tail_, tmp->data_);
+    tail_ = tail_->next_;
+    tmp = tmp->next_;
+  }
+}
+
+template <typename T>
+ListDNode<T>::ListDNode(ListDNode<T>&& other) : head_(nullptr), tail_(nullptr) {
+  swap((*this), other);
+}
+
+template <typename type>
+void swap(ListDNode<type>& first, ListDNode<type>& second) {
+  std::swap(first.size_, second.size_);
+  std::swap(first.head_, second.head_);
+  std::swap(first.tail_, second.tail_);
+}
+
+template <typename T>
+ListDNode<T>& ListDNode<T>::operator=(const ListDNode<T>& other) {
+  if (this != &other) {
+    ListDNode<T> tmp(other);
+    swap((*this), tmp);
+  }
+  return *this;
+}
+
+template <typename T>
+ListDNode<T>& ListDNode<T>::operator=(ListDNode<T>&& other) noexcept {
+  if (this != &other) {
+    ListDNode tmp(std::move(other));
+    swap((*this), tmp);
+  }
+  return *this;
 }

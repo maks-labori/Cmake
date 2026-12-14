@@ -11,8 +11,8 @@ struct Node {
       : data_(val), next_(next) {}
   Node(const Node<T>& other) = default;
   Node(Node<T>&& other) = default;
-  T get_data() const noexcept { return data_; }
-  Node<T>* get_next() const noexcept { return next_; }
+  inline T get_data() const noexcept { return data_; }
+  inline Node<T>* get_next() const noexcept { return next_; }
 };
 
 template <typename T>
@@ -26,8 +26,8 @@ class ListNode {
   ListNode() : head_(nullptr), tail_(nullptr), size_(0) {}
   ListNode(const ListNode<T>& other);
   ListNode(ListNode<T>&& other);
-  ListNode<T> operator=(const ListNode<T>& other);
-  ListNode<T>& operator=(ListNode<T>& other);
+  ListNode<T>& operator=(const ListNode<T>& other);
+  ListNode<T>& operator=(ListNode<T>&& other)noexcept;
 
   template <typename type>
   friend void swap(ListNode<type>& first, ListNode<type>& second);
@@ -41,10 +41,10 @@ class ListNode {
     }
   }
   inline size_t size() const noexcept { return size_; }
-  Node<T>* get_head() const noexcept { return head_; }
-  Node<T>* get_tail() const noexcept { return tail_; }
-  void push_front(const T& value) noexcept;
-  void push_back(const T& value) noexcept;
+  inline Node<T>* get_head() const noexcept { return head_; }
+  inline Node<T>* get_tail() const noexcept { return tail_; }
+  void push_front(const T& value);
+  void push_back(const T& value);
   Node<T>* insert_ind(const T& value, size_t index);
   Node<T>* insert(Node<T>* elem, const T& value);
   T pop_front();
@@ -71,7 +71,8 @@ class ListNode {
       return tmp;
     }
     Type& operator*() { return (current_->data_); }
-    NodeType* operator->() { return current_; }
+    Type* operator->() { return &(current_->data_); }
+    const Type* operator->() const { return &(current_->data_); }
     Iterator<Type, NodeType>& operator=(const Iterator<Type, NodeType>& it) {
       current_ = it.current_;
       return (*this);
@@ -126,7 +127,7 @@ ListNode<T>::ListNode(const ListNode<T>& other)
 }
 
 template <typename T>
-void ListNode<T>::push_front(const T& value) noexcept {
+void ListNode<T>::push_front(const T& value) {
   Node<T>* tmp = new Node<T>(head_, value);
   head_ = tmp;
   if (isEmpty()) {
@@ -136,7 +137,7 @@ void ListNode<T>::push_front(const T& value) noexcept {
 }
 
 template <typename T>
-void ListNode<T>::push_back(const T& value) noexcept {
+void ListNode<T>::push_back(const T& value) {
   Node<T>* tmp = new Node<T>(nullptr, value);
   if (isEmpty()) {
     head_ = tmp;
@@ -192,7 +193,7 @@ T ListNode<T>::pop_front() {
   if (tmp == nullptr) {
     tail_ = nullptr;
   }
-  T res = head_->data_;
+  T res = std::move(head_->data_);
   delete head_;
   head_ = tmp;
   size_--;
@@ -212,7 +213,7 @@ T ListNode<T>::pop_back() {
     current = current->next_;
   }
   current->next_ = nullptr;
-  T res = tail_->data_;
+  T res = std::move(tail_->data_);
   delete tail_;
   tail_ = current;
   size_--;
@@ -238,7 +239,7 @@ T ListNode<T>::erase(size_t index) {
     current = current->next_;
   }
   Node<T>* tmp = current->next_;
-  T res = tmp->data_;
+  T res = std::move(tmp->data_);
   current->next_ = tmp->next_;
   delete tmp;
   size_--;
@@ -247,17 +248,14 @@ T ListNode<T>::erase(size_t index) {
 
 template <typename T>
 Node<T>* ListNode<T>::find(const T& elem) const noexcept {
-  if (isEmpty()) {
-    return nullptr;
-  }
   Node<T>* current = head_;
-  while (current->next_) {
+  while (current) {
     if (elem == current->data_) {
       return current;
     }
     current = current->next_;
   }
-  return (elem == current->data_) ? current : nullptr;
+  return nullptr;
 }
 
 template <typename T>
@@ -273,7 +271,7 @@ void swap(ListNode<type>& first, ListNode<type>& second) {
 }
 
 template <typename T>
-ListNode<T> ListNode<T>::operator=(const ListNode<T>& other) {
+ListNode<T>& ListNode<T>::operator=(const ListNode<T>& other) {
   if (this != &other) {
     ListNode<T> tmp(other);
     swap((*this), tmp);
@@ -282,7 +280,7 @@ ListNode<T> ListNode<T>::operator=(const ListNode<T>& other) {
 }
 
 template <typename T>
-ListNode<T>& ListNode<T>::operator=(ListNode<T>& other) {
+ListNode<T>& ListNode<T>::operator=(ListNode<T>&& other)noexcept {
   if (this != &other) {
     ListNode tmp(std::move(other));
     swap((*this), tmp);
