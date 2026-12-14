@@ -1,5 +1,7 @@
 // Copyright 2026 Maksim
 
+#include <utility>
+#include <string>
 #include "Parser.h"
 
 double Parser::find(const Vector<std::pair<char, double>>& vars, char letter) {

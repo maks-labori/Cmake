@@ -1,7 +1,7 @@
 ﻿// Copyright 2026 Maksim
 
 #include <utility>
-
+#include <string>
 #include "../Parser_lib/Parser.h"
 #include "gtest/gtest.h"
 
