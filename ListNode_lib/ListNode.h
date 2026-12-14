@@ -17,12 +17,12 @@ struct Node {
 
 template <typename T>
 class ListNode {
- private:
+  private:
   Node<T>* head_;
   Node<T>* tail_;
   size_t size_;
 
- public:
+  public:
   ListNode() : head_(nullptr), tail_(nullptr), size_(0) {}
   ListNode(const ListNode<T>& other);
   ListNode(ListNode<T>&& other);
@@ -55,10 +55,10 @@ class ListNode {
 
   template <typename Type, typename NodeType>
   class Iterator {
-   private:
+    private:
     NodeType* current_;
 
-   public:
+    public:
     explicit Iterator(NodeType* current = nullptr) : current_(current) {}
     Iterator(const Iterator& other) : current_(other.current_) {}
     Iterator<Type, NodeType>& operator++() {
@@ -104,24 +104,26 @@ class ListNode {
   const_iterator cend() const noexcept { return const_iterator(tail_->next_); }
   iterator begin() noexcept { return iterator(head_); }
   iterator end() noexcept { return iterator(tail_->next_); }
-  const_iterator begin()const noexcept { return const_iterator(head_); }
-  const_iterator end()const noexcept { return const_iterator(tail_->next_); }
+  const_iterator begin() const noexcept { return const_iterator(head_); }
+  const_iterator end() const noexcept { return const_iterator(tail_->next_); }
 };
 
 template <typename T>
-ListNode<T>::ListNode(const ListNode<T>& other):size_(other.size_),head_(nullptr),tail_(nullptr) {
-    size_ = other.size_;
-    if (!other.head_) { return; }
-    tail_= new Node<T>(nullptr,other.head_->data_);
-    head_ = tail_;
-    Node<T>* tmp = other.head_->next_;
-    while (tmp) {
-        tail_->next_ = new Node<T>(nullptr, tmp->data_);
-        tail_ = tail_->next_;
-        tmp = tmp->next_;
-    }
+ListNode<T>::ListNode(const ListNode<T>& other)
+    : size_(other.size_), head_(nullptr), tail_(nullptr) {
+  size_ = other.size_;
+  if (!other.head_) {
+    return;
+  }
+  tail_ = new Node<T>(nullptr, other.head_->data_);
+  head_ = tail_;
+  Node<T>* tmp = other.head_->next_;
+  while (tmp) {
+    tail_->next_ = new Node<T>(nullptr, tmp->data_);
+    tail_ = tail_->next_;
+    tmp = tmp->next_;
+  }
 }
-
 
 template <typename T>
 void ListNode<T>::push_front(const T& value) noexcept {
@@ -169,7 +171,9 @@ Node<T>* ListNode<T>::insert_ind(const T& value, size_t index) {
 
 template <typename T>
 Node<T>* ListNode<T>::insert(Node<T>* elem, const T& value) {
-  if (!elem) { throw std::logic_error("elem nullptr"); }
+  if (!elem) {
+    throw std::logic_error("elem nullptr");
+  }
   Node<T>* tmp = new Node<T>(elem->next_, value);
   if (!elem->next_) {
     tail_ = tmp;
@@ -257,31 +261,31 @@ Node<T>* ListNode<T>::find(const T& elem) const noexcept {
 }
 
 template <typename T>
-ListNode<T>::ListNode(ListNode<T>&& other):head_(nullptr),tail_(nullptr) {
-    swap((*this), other);
+ListNode<T>::ListNode(ListNode<T>&& other) : head_(nullptr), tail_(nullptr) {
+  swap((*this), other);
 }
 
 template <typename type>
 void swap(ListNode<type>& first, ListNode<type>& second) {
-    std::swap(first.size_, second.size_);
-    std::swap(first.head_, second.head_);
-    std::swap(first.tail_, second.tail_);
+  std::swap(first.size_, second.size_);
+  std::swap(first.head_, second.head_);
+  std::swap(first.tail_, second.tail_);
 }
 
 template <typename T>
 ListNode<T> ListNode<T>::operator=(const ListNode<T>& other) {
-    if (this != &other) {
-        ListNode<T> tmp(other);
-        swap((*this), tmp);
-    }
-    return *this;
+  if (this != &other) {
+    ListNode<T> tmp(other);
+    swap((*this), tmp);
+  }
+  return *this;
 }
 
 template <typename T>
 ListNode<T>& ListNode<T>::operator=(ListNode<T>& other) {
-    if (this != &other) {
-        ListNode tmp(std::move(other));
-        swap((*this), tmp);
-    }
-    return *this;
+  if (this != &other) {
+    ListNode tmp(std::move(other));
+    swap((*this), tmp);
+  }
+  return *this;
 }

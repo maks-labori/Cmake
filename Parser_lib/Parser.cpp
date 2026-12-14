@@ -240,7 +240,6 @@ void Parser::parse(const std::string& str) {
       continue;
     }
     throw MyException("unknow element", {str, i});
-    ;
   }
   if (!skobki.is_empty()) {
     throw MyException("unclosed scoba", {str, str.length() - 1});

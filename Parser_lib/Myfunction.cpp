@@ -15,7 +15,7 @@ double Parser::mySin(double value, double accuracy) {
     return res;
   }
   double x = std::fmod(value, PI * 2.0);
-  long long k = std::llround(x / (PI / 2));
+  uint64_t k = std::llround(x / (PI / 2));
   double ost = x - k * (PI / 2);
   int quadrant = ((k % 4) + 4) % 4;
 
@@ -37,7 +37,7 @@ double Parser::myCos(double value, double accuracy) {
     return res;
   }
   double x = std::fmod(value, PI * 2.0);
-  long long k = std::llround(x / (PI / 2));
+  uint64_t k = std::llround(x / (PI / 2));
   double ost = x - k * (PI / 2);
   int quadrant = ((k % 4) + 4) % 4;
 
@@ -142,7 +142,7 @@ double Parser::Pow(double value1, double value2) {
     return 0;
   }
   if (value1 < 0) {
-    long long p = std::llround(value2);
+    uint64_t p = std::llround(value2);
     double res = myExp(value2 * myLn(-value1));
     return (p % 2 != 0) ? -res : res;
   }

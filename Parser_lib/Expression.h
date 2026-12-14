@@ -18,11 +18,11 @@ constexpr double LN2 = 0.69314718055994530942;
 constexpr double EPS = 1e-15;
 
 class MyException : public std::runtime_error {
-  private:
+ private:
   std::pair<std::string, int> place_mistake;
   std::string final;
 
-  public:
+ public:
   MyException(std::string message, std::pair<std::string, int> place)
       : std::runtime_error(message), place_mistake(place) {
     final = place_mistake.first + '\n';
@@ -49,7 +49,8 @@ struct Lexem {
   std::string name;
   TypeLexem type;
   double value;
-  int priority;  // 5 function,4 pow,3 unar minus, 2 mult and dec,1 add and sub
+  int priority;
+  // 5 function,4 pow,3 unar minus, 2 mult and dec,1 add and sub
   double (*function)(double, double);
   Lexem() : Lexem("", NUL, DBL_MAX, -1, nullptr) {}
   Lexem(std::string _name, TypeLexem _type, double _value = DBL_MAX,
@@ -67,6 +68,7 @@ class Expression {
   ListNode<Lexem> polish_record;
   Vector<std::pair<char, double>> vars;
   double res;
+
   public:
   // getters for tests
   inline std::string get_expression() const noexcept { return expression; }

@@ -49,7 +49,6 @@ void DSU::join(size_t elem1, size_t elem2) {
     } else {
         parent_[right_parent] = left_parent;
         rank_[left_parent]++;
-
     }
 }
 size_t DSU::find(size_t elem) {
