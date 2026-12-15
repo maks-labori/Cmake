@@ -1,9 +1,9 @@
 ﻿// Copyright 2026 Maksim
-#include <utility>
 #include <string>
+#include <utility>
+
 #include "../Parser_lib/Parser.h"
 #include "gtest/gtest.h"
-
 
 TEST(MathParserTest, CorrectPars) {
   Parser parser;

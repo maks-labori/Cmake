@@ -64,7 +64,7 @@ int main() {
     }
     std::cout << "Vars and value:\n";
     if (!has_expression) {
-      std::cout << "(there is not vars\n\n";
+      std::cout << "(there is not vars)\n\n";
     } else if (var_names.size() == 0) {
       std::cout << "(In expression there is not vars)\n\n";
     } else {

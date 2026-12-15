@@ -68,13 +68,14 @@ class Expression {
   ListNode<Lexem> polish_record;
   Vector<std::pair<char, double>> vars;
   double res;
+  bool isCalculated;
 
  public:
   // getters for tests
   inline std::string get_expression() const noexcept { return expression; }
   inline const ListNode<Lexem>& getLexems() noexcept { return query; }
   inline const ListNode<Lexem>& get_PR() noexcept { return polish_record; }
-  Expression() = default;
+  Expression() :isCalculated(false) {};
   Expression(const Expression& other)
       : expression(other.expression),
         query(other.query),

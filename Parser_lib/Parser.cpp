@@ -14,7 +14,7 @@ double Parser::find(const Vector<std::pair<char, double>>& vars, char letter) {
 }
 double Parser::amountResult(Vector<std::pair<char, double>>& vars,
                             ListNode<Lexem>& list) {
-  if (vars == expr.vars) {
+  if (expr.isCalculated && expr.vars == vars) {
     return expr.res;
   }
   Stack<double> amount(expr.query.size());
@@ -38,6 +38,7 @@ double Parser::amountResult(Vector<std::pair<char, double>>& vars,
   double res = amount.pop();
   expr.vars = vars;
   expr.res = res;
+  expr.isCalculated = true;
   return res;
 }
 
