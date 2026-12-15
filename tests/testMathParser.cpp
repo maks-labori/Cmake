@@ -1,4 +1,4 @@
-﻿// Copyright 2026 Maksim
+// Copyright 2026 Maksim
 #include <string>
 #include <utility>
 

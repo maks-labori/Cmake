@@ -1,4 +1,4 @@
-﻿// Copyright 2026 Maksim
+// Copyright 2026 Maksim
 #pragma once
 #include <iostream>
 #include <utility>
@@ -227,7 +227,7 @@ DNode<T>* ListDNode<T>::insert_ind(const T& value, size_t index) {
 
 template <typename T>
 void ListDNode<T>::insert(DNode<T>* elem, const T& value) noexcept {
-    if(!elem){
+    if (!elem) {
         push_front(value);
         return;
     }
