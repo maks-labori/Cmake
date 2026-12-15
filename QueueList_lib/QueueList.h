@@ -37,13 +37,6 @@ class Queue {
     T pop();
 };
 
-template <typename type>
-void swap(Queue<type>& this_q, Queue<type>& other_q) {
-    using std::swap;
-    swap(this_q.size_, other_q.size_);
-    swap(this_q.data_, other_q.data_);
-}
-
 template <typename T>
 Queue<T>::Queue(size_t size) : size_(size) {}
 
