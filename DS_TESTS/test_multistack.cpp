@@ -102,7 +102,7 @@ TEST(Testmultistack, TestRepackAllStack) {
   EXPECT_NO_THROW(multistack.push(1, 56));
   EXPECT_NO_THROW(multistack.push(3, 79));
   // [ '56' | '4','9','8','4','5','0','100','200','300','400 | '3','4','79']
-  EXPECT_THROW(multistack.push(2, 100),std::logic_error);
+  EXPECT_THROW(multistack.push(2, 100), std::logic_error);
   EXPECT_THROW(multistack.push(1, 100), std::logic_error);
   EXPECT_THROW(multistack.push(3, 100), std::logic_error);
 }

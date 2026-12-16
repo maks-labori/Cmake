@@ -20,7 +20,7 @@ TEST(MathParserTest, CorrectPars) {
   }
 }
 
-TEST(MathParserTest, ErrorParse) {
+TEST(MathParserTest, ErrorUnknowStart) {
   Parser parser;
   EXPECT_THROW(
       {
@@ -28,67 +28,134 @@ TEST(MathParserTest, ErrorParse) {
           parser.parse("*x+5.6");
         } catch (const MyException& e) {
           EXPECT_STREQ(e.what(), "start of str uncorrect\n*x+5.6\n^");
-          throw e;
+          throw;
         }
       },
       MyException);
+}
+
+TEST(MathParserTest, ErrorUnknownFunction) {
+  Parser parser;
   EXPECT_THROW(
       {
         try {
           parser.parse("arctg(56)+5");
         } catch (const MyException& e) {
           EXPECT_STREQ(e.what(), "function unknow\narctg(56)+5\n^");
-          throw e;
+          throw;
         }
       },
       MyException);
+}
+
+TEST(MathParserTest, ErrorExcessScoba) {
+  Parser parser;
   EXPECT_THROW(
       {
         try {
           parser.parse("(x+5))-6");
         } catch (const MyException& e) {
           EXPECT_STREQ(e.what(), "excess scoba\n(x+5))-6\n     ^");
-          throw e;
+          throw;
         }
       },
       MyException);
+}
+
+TEST(MathParserTest, ErrorExcessDotInNumber) {
+  Parser parser;
   EXPECT_THROW(
       {
         try {
           parser.parse("56-89.+x");
         } catch (const MyException& e) {
           EXPECT_STREQ(e.what(), "excess dote\n56-89.+x\n   ^");
-          throw e;
+          throw;
         }
       },
       MyException);
+}
+
+TEST(MathParserTest, ErrorUnknownSymbol) {
+  Parser parser;
   EXPECT_THROW(
       {
         try {
           parser.parse("x+67&9");
         } catch (const MyException& e) {
           EXPECT_STREQ(e.what(), "unknow element\nx+67&9\n    ^");
-          throw e;
+          throw;
         }
       },
       MyException);
+}
+
+TEST(MathParserTest, ErrorEmptyExpression) {
+  Parser parser;
   EXPECT_THROW(
       {
         try {
           parser.parse("");
         } catch (const MyException& e) {
           EXPECT_STREQ(e.what(), "str is empty\n\n^");
-          throw e;
+          throw;
         }
       },
       MyException);
+}
+
+TEST(MathParserTest, ErrorUnclosedScoba) {
+  Parser parser;
   EXPECT_THROW(
       {
         try {
           parser.parse("((67-89*x)");
         } catch (const MyException& e) {
           EXPECT_STREQ(e.what(), "unclosed scoba\n((67-89*x)\n         ^");
-          throw e;
+          throw;
+        }
+      },
+      MyException);
+}
+
+TEST(MathParserTest, ErrorNotScobaAfterFunc) {
+  Parser parser;
+  EXPECT_THROW(
+      {
+        try {
+          parser.parse("5+sin89-cos(y)");
+        } catch (const MyException& e) {
+          EXPECT_STREQ(e.what(),
+                       "there not is skoba after func\n5+sin89-cos(y)\n    ^");
+          throw;
+        }
+      },
+      MyException);
+}
+
+TEST(MathParserTest, ErrorEmptyScobi) {
+  Parser parser;
+  EXPECT_THROW(
+      {
+        try {
+          parser.parse("5+x-()/56");
+        } catch (const MyException& e) {
+          EXPECT_STREQ(e.what(), "empty skobki\n5+x-()/56\n    ^");
+          throw;
+        }
+      },
+      MyException);
+}
+
+TEST(MathParserTest, ErrorTwoOperatorsNear) {
+  Parser parser;
+  EXPECT_THROW(
+      {
+        try {
+          parser.parse("sin(x)-99^^5");
+        } catch (const MyException& e) {
+          EXPECT_STREQ(e.what(), "two operator near\nsin(x)-99^^5\n         ^");
+          throw;
         }
       },
       MyException);
