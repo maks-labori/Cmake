@@ -85,3 +85,24 @@ TEST(Testmultistack, TestRepackInternalStack) {
   }
   EXPECT_THROW(multistack.push(2, 99), std::logic_error);
 }
+TEST(Testmultistack, TestRepackAllStack) {
+  Multistack<int> multistack(3, 14);
+  multistack.push(3, 3);
+  multistack.push(3, 4);
+  multistack.push(2, 4);
+  multistack.push(2, 9);
+  multistack.push(2, 8);
+  multistack.push(2, 4);
+  multistack.push(2, 5);
+  // [ '','','','' | '4','9','8','4','5' | '3','4','','']
+  for (int i = 0; i < 5; ++i) {
+    EXPECT_NO_THROW(multistack.push(2, 100*i));
+  }
+  // [ '' | '4','9','8','4','5','0','100','200','300','400 | '3','4','']
+  EXPECT_NO_THROW(multistack.push(1, 56));
+  EXPECT_NO_THROW(multistack.push(3, 79));
+  // [ '56' | '4','9','8','4','5','0','100','200','300','400 | '3','4','79']
+  EXPECT_THROW(multistack.push(2, 100),std::logic_error);
+  EXPECT_THROW(multistack.push(1, 100), std::logic_error);
+  EXPECT_THROW(multistack.push(3, 100), std::logic_error);
+}

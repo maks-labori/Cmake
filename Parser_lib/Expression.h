@@ -75,13 +75,7 @@ class Expression {
   inline std::string get_expression() const noexcept { return expression; }
   inline const ListNode<Lexem>& getLexems() noexcept { return query; }
   inline const ListNode<Lexem>& get_PR() noexcept { return polish_record; }
-  Expression() :isCalculated(false) {}
-  Expression(const Expression& other)
-      : expression(other.expression),
-        query(other.query),
-        vars(other.vars),
-        res(other.res),
-        polish_record(other.polish_record) {}
+  Expression() :isCalculated(false),res(DBL_MAX) {}
   inline void addQuery(const Lexem& lex) { query.push_back(lex); }
   inline void setPR(ListNode<Lexem>&& lexems) {
     polish_record = std::move(lexems);

@@ -5,7 +5,8 @@
 #include "Parser.h"
 
 double Parser::find(const Vector<std::pair<char, double>>& vars, char letter) {
-  for (int i = 0; i < vars.size(); ++i) {
+  int size = vars.size();
+  for (int i = 0; i < size; ++i) {
     if (vars[i].first == letter) {
       return vars[i].second;
     }
@@ -154,17 +155,18 @@ void Parser::parse(const std::string& str) {
     throw MyException("str is empty", {str, 0});
   }
   expr.expression = str;
-  Stack<char> skobki(str.length());
+  int len = str.length();
+  Stack<char> skobki(len);
   std::string name;
   if (!isFirst(str[0])) {
     throw MyException("start of str uncorrect", {str, 0});
   }
-  for (int i = 0; i < str.length(); ++i) {
+  for (int i = 0; i < len; ++i) {
     name = "";
     if (isLetter(str[i])) {
       int cnt = i;
       name += str[cnt];
-      while (cnt < str.length() - 1 && isLetter(str[cnt + 1])) {
+      while (cnt < len - 1 && isLetter(str[cnt + 1])) {
         name += str[cnt + 1];
         cnt++;
         continue;
@@ -177,7 +179,7 @@ void Parser::parse(const std::string& str) {
       if (!isFunct(name)) {
         throw MyException("function unknow", {str, i});
       }
-      if (cnt + 1 < str.length() && str[cnt + 1] != '(') {
+      if (cnt + 1 < len && str[cnt + 1] != '(') {
         throw MyException("there not is skoba after func", {str, cnt});
       }
       addLexemToExpr(name, Lexem::Funct);
@@ -185,7 +187,7 @@ void Parser::parse(const std::string& str) {
       continue;
     }
     if (str[i] == '(') {
-      if (i + 1 < str.length() && str[i + 1] == ')') {
+      if (i + 1 < len && str[i + 1] == ')') {
         throw MyException("empty skobki", {str, i});
       }
       skobki.push(str[i]);
@@ -203,18 +205,18 @@ void Parser::parse(const std::string& str) {
     if (std::isdigit(str[i])) {
       int cnt = i;
       name += str[cnt];
-      while (cnt < str.length() - 1 && std::isdigit(str[cnt + 1])) {
+      while (cnt < len - 1 && std::isdigit(str[cnt + 1])) {
         name += str[cnt + 1];
         cnt++;
         continue;
       }
-      if (cnt != str.length() - 1 && str[cnt + 1] == '.') {
-        if (cnt + 2 > str.length() || !std::isdigit(str[cnt + 2])) {
+      if (cnt != len - 1 && str[cnt + 1] == '.') {
+        if (cnt + 2 > len || !std::isdigit(str[cnt + 2])) {
           throw MyException("excess dote", {str, i});
         }
         name += '.';
         cnt++;
-        while (cnt < str.length() - 1 && std::isdigit(str[cnt + 1])) {
+        while (cnt < len - 1 && std::isdigit(str[cnt + 1])) {
           name += str[cnt + 1];
           cnt++;
           continue;
@@ -226,7 +228,7 @@ void Parser::parse(const std::string& str) {
       continue;
     }
     if (isOperation(str[i])) {
-      if (i + 1 == str.length()) {
+      if (i + 1 == len) {
         throw MyException("operator in the end", {str, i});
       }
       if (isOperation(str[i + 1])) {
@@ -245,7 +247,7 @@ void Parser::parse(const std::string& str) {
     throw MyException("unknow element", {str, i});
   }
   if (!skobki.is_empty()) {
-    throw MyException("unclosed scoba", {str, str.length() - 1});
+    throw MyException("unclosed scoba", {str, len - 1});
   }
   if (isEmpty) {
     throw MyException("there is not digits and parametrs", {str, str[0]});
